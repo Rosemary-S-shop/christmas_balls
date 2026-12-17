@@ -418,6 +418,7 @@
             <h1>Поздравляем!</h1>
             <p style="font-size: 1.5rem; margin-bottom: 20px;">Вы рассортировали все шары.</p>
             <h2 id="end-name" style="margin-bottom: 10px; color: #8c3b53;"></h2>
+            <p id="end-date" style="font-size: 1.1rem; margin-bottom: 15px; opacity: 0.8;"></p>
             <p style="font-size: 1.3rem; margin-bottom: 10px;">Затраченное время: <span id="end-time" style="font-weight: bold;">0</span> сек.</p>
             <p style="font-size: 1.3rem; margin-bottom: 25px;">Итоговый счет: <span id="end-score" style="font-weight: bold;">0</span></p>
             <button onclick="returnToStart()">Начать заново</button>
@@ -715,6 +716,12 @@
         function endGame() {
             clearInterval(timerInterval);
             document.getElementById('end-name').innerText = playerName;
+const now = new Date();
+    document.getElementById('end-date').innerText = now.toLocaleDateString('ru-RU', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+    });
             document.getElementById('end-time').innerText = timeElapsed;
             document.getElementById('end-score').innerText = score;
             transitionScreen('game-screen', 'end-screen');
