@@ -430,6 +430,7 @@
         let sortedCount = 0;
         let timeElapsed = 0;
         let timerInterval = null;
+let startTimeout = null;
         let isPaused = false;
         let playerName = "";
         let draggedBall = null;
@@ -458,22 +459,27 @@
             }, 800);
         }
 
-        function startGame() {
-            const nameInput = document.getElementById('player-name').value.trim();
-            playerName = nameInput || "Неизвестный Гость";
-            localStorage.setItem('player_name', playerName);
-            
-            document.getElementById('hud-name').innerText = playerName;
-            
-            resetGameState();
-            generateBalls();
-            
-            transitionScreen('start-screen', 'game-screen');
-            
-            setTimeout(() => {
-                timerInterval = setInterval(updateTimer, 1000);
-            }, 800);
-        }
+function startGame() {
+    const nameInput = document.getElementById('player-name').value.trim();
+    playerName = nameInput || "Неизвестный Гость";
+    localStorage.setItem('player_name', playerName);
+    
+    document.getElementById('hud-name').innerText = playerName;
+    
+    resetGameState();
+    generateBalls();
+    
+    transitionScreen('start-screen', 'game-screen');
+    
+    // Сбрасываем все прошлые очереди запуска
+    clearTimeout(startTimeout);
+    clearInterval(timerInterval);
+    
+    startTimeout = setTimeout(() => {
+        clearInterval(timerInterval); // Жесткая очистка перед стартом
+        timerInterval = setInterval(updateTimer, 1000);
+    }, 800);
+}
 
         function resetGameState() {
             score = 0;
@@ -486,8 +492,9 @@
 
             updateHUD();
             document.getElementById('ball-container').innerHTML = '';
-            clearInterval(timerInterval);
-        }
+    clearTimeout(startTimeout); 
+    clearInterval(timerInterval);
+}
 
         function updateHUD() {
             document.getElementById('hud-score').innerText = score;
